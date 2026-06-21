@@ -1,0 +1,77 @@
+﻿{% extends 'core_app/admin_base.html' %}
+{% block title %}Books{% endblock %}
+
+{% block content %}
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h1 class="text-2xl font-bold">Books</h1>
+      <p class="text-stone-500 text-sm mt-1">{{ books|length }} book{{ books|length|pluralize }} total</p>
+    </div>
+    <a href="{% url 'admin_add_book' %}"
+       class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-800 text-white font-semibold text-sm hover:bg-amber-700 transition-colors">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+      </svg>
+      Add Book
+    </a>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+    {% if books %}
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-stone-200 text-left text-xs font-semibold text-stone-400 uppercase tracking-widest">
+            <th class="px-6 py-4">#</th>
+            <th class="px-6 py-4">Cover</th>
+            <th class="px-6 py-4">Title</th>
+            <th class="px-6 py-4">Author</th>
+            <th class="px-6 py-4">Category</th>
+            <th class="px-6 py-4">Year</th>
+            <th class="px-6 py-4">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-200">
+          {% for book in books %}
+            <tr class="hover:bg-stone-100/50 transition-colors">
+              <td class="px-6 py-4 text-stone-400">{{ forloop.counter }}</td>
+              <td class="px-6 py-4">
+                {% if book.cover_image %}
+                  <img src="{{ book.cover_image.url }}" alt="{{ book.title }}" class="w-8 h-11 object-cover rounded" />
+                {% else %}
+                  <div class="w-8 h-11 rounded bg-stone-100 flex items-center justify-center">
+                    <svg class="w-4 h-4 text-stone-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                  </div>
+                {% endif %}
+              </td>
+              <td class="px-6 py-4 font-medium text-stone-900">{{ book.title }}</td>
+              <td class="px-6 py-4 text-stone-500">{{ book.author.name }}</td>
+              <td class="px-6 py-4">
+                <span class="px-2 py-1 rounded-full bg-amber-800/10 text-amber-800 text-xs font-medium">{{ book.category.name }}</span>
+              </td>
+              <td class="px-6 py-4 text-stone-500">{{ book.published_year|default:"—" }}</td>
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-2">
+                  <a href="{% url 'admin_edit_book' book.id %}"
+                     class="px-3 py-1 rounded-lg bg-stone-200 text-stone-700 text-xs font-medium hover:bg-stone-200 transition-colors">Edit</a>
+                  <form action="{% url 'admin_delete_book' book.id %}" method="POST"
+                        onsubmit="return confirm('Delete «{{ book.title }}»? This cannot be undone.')">
+                    {% csrf_token %}
+                    <button type="submit"
+                            class="px-3 py-1 rounded-lg bg-red-50 text-red-600 text-xs font-medium hover:bg-red-500/20 transition-colors">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="flex flex-col items-center justify-center py-16 text-stone-300">
+        <svg class="w-10 h-10 mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg>
+        <p class="text-sm">No books yet.</p>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

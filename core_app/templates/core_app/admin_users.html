@@ -1,0 +1,51 @@
+﻿{% extends 'core_app/admin_base.html' %}
+{% block title %}Users{% endblock %}
+
+{% block content %}
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h1 class="text-2xl font-bold">Users</h1>
+      <p class="text-stone-500 text-sm mt-1">{{ users|length }} user{{ users|length|pluralize }} total</p>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden">
+    {% if users %}
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-stone-200 text-left text-xs font-semibold text-stone-400 uppercase tracking-widest">
+            <th class="px-6 py-4">#</th>
+            <th class="px-6 py-4">Name</th>
+            <th class="px-6 py-4">Email</th>
+            <th class="px-6 py-4">Role</th>
+            <th class="px-6 py-4">Joined</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-200">
+          {% for user in users %}
+            <tr class="hover:bg-stone-100/50 transition-colors">
+              <td class="px-6 py-4 text-stone-400">{{ forloop.counter }}</td>
+              <td class="px-6 py-4 font-medium text-stone-900">{{ user.first_name }} {{ user.last_name }}</td>
+              <td class="px-6 py-4 text-stone-500">{{ user.email }}</td>
+              <td class="px-6 py-4">
+                {% if user.role == 'admin' %}
+                  <span class="px-2 py-1 rounded-full bg-red-50 text-red-600 text-xs font-medium">Admin</span>
+                {% else %}
+                  <span class="px-2 py-1 rounded-full bg-stone-200 text-stone-500 text-xs font-medium">User</span>
+                {% endif %}
+              </td>
+              <td class="px-6 py-4 text-stone-400">{{ user.created_at|date:"M d, Y" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="flex flex-col items-center justify-center py-16 text-stone-300">
+        <svg class="w-10 h-10 mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        <p class="text-sm">No users yet.</p>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

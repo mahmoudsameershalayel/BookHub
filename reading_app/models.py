@@ -25,6 +25,5 @@ class ReadingList(models.Model):
     user = models.ForeignKey(User, related_name='reading_list', on_delete=models.CASCADE)
     book = models.ForeignKey(Book, related_name='reading_list', on_delete=models.CASCADE)
     status = models.CharField(max_length=50, choices=STATUS_CHOICES, default='want_to_read')
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    added_at = models.DateTimeField(auto_now_add=True)
     objects = ReadingListManager()

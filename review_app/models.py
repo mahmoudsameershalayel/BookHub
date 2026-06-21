@@ -21,10 +21,10 @@ class ReviewManager(models.Manager):
 
 # Create your models here.
 class Review(models.Model):
-    comment = models.TextField(blank=False)
-    rating = models.IntegerField()
     user = models.ForeignKey(User, related_name='reviews', on_delete=models.CASCADE)
     book = models.ForeignKey(Book, related_name='reviews', on_delete=models.CASCADE)
+    rating = models.IntegerField()
+    comment = models.TextField(blank=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     objects = ReviewManager()

@@ -1,0 +1,790 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: '#f59e0b', dark: '#d97706' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-amber-50 text-stone-900">
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 inset-x-0 z-50 bg-amber-50/90 backdrop-blur border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#hero" class="text-2xl font-bold text-amber-800 tracking-tight">BookHub</a>
+      <ul class="flex items-center gap-8 text-sm font-medium text-stone-700">
+        <li><a href="#hero"    class="hover:text-amber-800 transition-colors">Home</a></li>
+        <li><a href="#about"   class="hover:text-amber-800 transition-colors">About</a></li>
+        <li><a href="#books"   class="hover:text-amber-800 transition-colors">Books</a></li>
+        <li><a href="#contact" class="hover:text-amber-800 transition-colors">Contact</a></li>
+        {% if request.session.userid %}
+          <li class="text-stone-500">Hi, <span class="text-amber-800 font-semibold">{{ request.session.user_name }}</span></li>
+          <li><a href="{% url 'logout' %}" class="px-4 py-1.5 rounded-full border border-stone-300 hover:border-amber-700 hover:text-amber-800 transition-colors">Logout</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ───────────── HERO ───────────── -->
+  <section id="hero" class="min-h-screen flex items-center justify-center pt-16">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <span class="inline-block mb-4 px-3 py-1 rounded-full bg-amber-800/10 text-amber-800 text-xs font-semibold uppercase tracking-widest">
+        Your Reading Universe
+      </span>
+      <h1 class="text-5xl sm:text-6xl font-extrabold leading-tight mb-6">
+        Discover Your Next<br/>
+        <span class="text-amber-800">Favourite Book</span>
+      </h1>
+      <p class="text-stone-500 text-lg mb-10 max-w-xl mx-auto">
+        Track what you've read, discover what to read next, and share your thoughts
+        with a community of passionate readers.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        {% if request.session.userid %}
+          <a href="#about"
+             class="px-8 py-3 rounded-full bg-amber-800 text-white font-semibold hover:bg-amber-700 transition-colors">
+            Explore Books
+          </a>
+        {% else %}
+          <a href="{% url 'register_page' %}"
+             class="px-8 py-3 rounded-full bg-amber-800 text-white font-semibold hover:bg-amber-700 transition-colors">
+            Get Started
+          </a>
+          <a href="{% url 'login_page' %}"
+             class="px-8 py-3 rounded-full border border-stone-300 text-stone-700 font-semibold hover:border-amber-700 hover:text-amber-800 transition-colors">
+            Sign In
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── ABOUT ───────────── -->
+  <section id="about" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="inline-block mb-3 px-3 py-1 rounded-full bg-amber-800/10 text-amber-800 text-xs font-semibold uppercase tracking-widest">
+          About Us
+        </span>
+        <h2 class="text-4xl font-bold mb-4">What is BookHub?</h2>
+        <p class="text-stone-500 max-w-2xl mx-auto">
+          BookHub is your personal reading companion. Organise your library, track your
+          progress, and connect with authors and categories you love — all in one place.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-8">
+        <div class="bg-stone-100 rounded-2xl p-8 hover:ring-1 hover:ring-amber-700/40 transition">
+          <div class="w-12 h-12 rounded-xl bg-amber-800/10 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-amber-800" fill="none" stroke="currentColor" stroke-width="2"
+                 viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round"
+                 d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">Curated Library</h3>
+          <p class="text-stone-500 text-sm">Browse thousands of books organised by author and category, with rich descriptions to help you choose.</p>
+        </div>
+
+        <div class="bg-stone-100 rounded-2xl p-8 hover:ring-1 hover:ring-amber-700/40 transition">
+          <div class="w-12 h-12 rounded-xl bg-amber-800/10 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-amber-800" fill="none" stroke="currentColor" stroke-width="2"
+                 viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round"
+                 d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">Reading Lists</h3>
+          <p class="text-stone-500 text-sm">Track every book — want to read, currently reading, or finished. Your progress is always one click away.</p>
+        </div>
+
+        <div class="bg-stone-100 rounded-2xl p-8 hover:ring-1 hover:ring-amber-700/40 transition">
+          <div class="w-12 h-12 rounded-xl bg-amber-800/10 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6 text-amber-800" fill="none" stroke="currentColor" stroke-width="2"
+                 viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round"
+                 d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-2">Reviews & Ratings</h3>
+          <p class="text-stone-500 text-sm">Share your honest opinion, read community reviews, and find books that match exactly what you're looking for.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── BOOKS ───────────── -->
+  <section id="books" class="py-24 bg-amber-50">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <div class="text-center mb-10">
+        <span class="inline-block mb-3 px-3 py-1 rounded-full bg-amber-800/10 text-amber-800 text-xs font-semibold uppercase tracking-widest">
+          Browse Books
+        </span>
+        <h2 class="text-4xl font-bold mb-4">Explore Our Collection</h2>
+        <p class="text-stone-500">Discover books from our library and trending titles from Open Library.</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex gap-1 p-1 bg-stone-200/60 rounded-xl w-fit mx-auto mb-10">
+        <button id="tab-ours" onclick="showTab('ours')"
+                class="tab-btn px-6 py-2 rounded-lg text-sm font-medium transition-all bg-white text-stone-900 shadow-sm">
+          Our Collection
+        </button>
+        <button id="tab-openlibrary" onclick="showTab('openlibrary')"
+                class="tab-btn px-6 py-2 rounded-lg text-sm font-medium transition-all text-stone-500 hover:text-stone-800">
+          Open Library
+        </button>
+      </div>
+
+      <!-- Our Books -->
+      <div id="panel-ours">
+
+        <!-- Search & filter -->
+        <form method="GET" class="flex flex-wrap gap-2 mb-6">
+          <input type="hidden" name="tab" value="ours" />
+          <input type="text" name="q" value="{{ search_q }}"
+                 placeholder="Search by title or author…"
+                 class="flex-1 min-w-[180px] px-4 py-2 rounded-xl bg-white border border-stone-300 text-stone-900 placeholder-stone-400 focus:outline-none focus:border-amber-700 text-sm transition-colors" />
+          <select name="category"
+                  class="px-4 py-2 rounded-xl bg-white border border-stone-300 text-stone-700 focus:outline-none focus:border-amber-700 text-sm transition-colors">
+            <option value="">All categories</option>
+            {% for cat in categories %}
+              <option value="{{ cat.id }}" {% if search_category == cat.id|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit"
+                  class="px-5 py-2 rounded-xl bg-amber-800 text-white text-sm font-medium hover:bg-amber-700 transition-colors">
+            Search
+          </button>
+          {% if search_q or search_category %}
+            <a href="/?tab=ours#books"
+               class="px-5 py-2 rounded-xl border border-stone-300 text-stone-500 text-sm hover:border-stone-400 hover:text-stone-800 transition-colors">
+              Clear
+            </a>
+          {% endif %}
+        </form>
+
+        {% if search_q or search_category %}
+          <p class="text-stone-400 text-sm mb-5">
+            {{ page_obj.paginator.count }} result{{ page_obj.paginator.count|pluralize }}
+            {% if search_q %}for <span class="font-medium text-stone-600">"{{ search_q }}"</span>{% endif %}
+            {% if search_category %}in <span class="font-medium text-stone-600">{{ page_obj.object_list.0.category.name }}</span>{% endif %}
+          </p>
+        {% endif %}
+
+        {% if page_obj.object_list %}
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 items-stretch">
+            {% for book in page_obj %}
+              <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden hover:shadow-md hover:-translate-y-0.5 transition-all group flex flex-col">
+                <!-- Clickable area opens reviews modal -->
+                <button class="book-detail-btn text-left cursor-pointer" data-book-id="{{ book.id }}">
+                  <div class="aspect-[2/3] bg-stone-100 overflow-hidden">
+                    {% if book.cover_image %}
+                      <img src="{{ book.cover_image.url }}" alt="{{ book.title }}"
+                           class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                    {% else %}
+                      <div class="w-full h-full flex flex-col items-center justify-center text-stone-300 gap-2">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                        <span class="text-xs">No Cover</span>
+                      </div>
+                    {% endif %}
+                  </div>
+                  <div class="px-4 pt-4 pb-1">
+                    <h3 class="font-semibold text-stone-900 text-sm leading-tight mb-1 line-clamp-2 group-hover:text-amber-800 transition-colors">{{ book.title }}</h3>
+                    <p class="text-stone-400 text-xs mb-2">{{ book.author.name }}</p>
+                    <div class="flex items-center justify-between mb-3">
+                      <span class="text-xs px-2 py-0.5 rounded-full bg-amber-800/10 text-amber-800 font-medium">{{ book.category.name }}</span>
+                      {% if book.published_year %}<span class="text-xs text-stone-400">{{ book.published_year }}</span>{% endif %}
+                    </div>
+                  </div>
+                </button>
+                <div class="px-4 pb-4 flex flex-col flex-1">
+
+                  <!-- Actions -->
+                  <div class="mt-auto flex gap-2">
+                    {% if request.session.userid %}
+                      <!-- Rate -->
+                      <button class="rate-btn flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg border border-amber-800/30 text-amber-800 text-xs font-medium hover:bg-amber-800/10 transition-colors"
+                              data-book-id="{{ book.id }}" data-book-title="{{ book.title }}">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        Rate
+                      </button>
+                      <!-- PDF -->
+                      {% if book.pdf_file %}
+                        <a href="{{ book.pdf_file.url }}" download
+                           class="flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg bg-amber-800 text-white text-xs font-medium hover:bg-amber-700 transition-colors">
+                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3"/>
+                          </svg>
+                          PDF
+                        </a>
+                      {% else %}
+                        <span class="flex-1 flex items-center justify-center py-1.5 rounded-lg bg-stone-100 text-stone-300 text-xs font-medium cursor-not-allowed">
+                          No PDF
+                        </span>
+                      {% endif %}
+                    {% else %}
+                      <!-- Guest: gated buttons -->
+                      <button class="guest-gate flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg border border-amber-800/30 text-amber-800 text-xs font-medium hover:bg-amber-800/10 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        Rate
+                      </button>
+                      <button class="guest-gate flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg bg-amber-800 text-white text-xs font-medium hover:bg-amber-700 transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3"/>
+                        </svg>
+                        PDF
+                      </button>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+
+          <!-- Pagination -->
+          {% if page_obj.paginator.num_pages > 1 %}
+            <div class="flex items-center justify-center gap-3 mt-10">
+              {% if page_obj.has_previous %}
+                <a href="?tab=ours&q={{ search_q }}&category={{ search_category }}&page={{ page_obj.previous_page_number }}#books"
+                   class="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-stone-300 text-stone-600 text-sm font-medium hover:border-amber-700 hover:text-amber-800 transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                  Previous
+                </a>
+              {% endif %}
+              <span class="text-sm text-stone-500">
+                Page <span class="font-semibold text-stone-800">{{ page_obj.number }}</span> of {{ page_obj.paginator.num_pages }}
+              </span>
+              {% if page_obj.has_next %}
+                <a href="?tab=ours&q={{ search_q }}&category={{ search_category }}&page={{ page_obj.next_page_number }}#books"
+                   class="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-stone-300 text-stone-600 text-sm font-medium hover:border-amber-700 hover:text-amber-800 transition-colors">
+                  Next
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </a>
+              {% endif %}
+            </div>
+          {% endif %}
+
+        {% else %}
+          <div class="text-center py-16 text-stone-300">
+            <svg class="w-12 h-12 mx-auto mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+            <p class="text-sm">{% if search_q or search_category %}No books match your search.{% else %}No books added yet. Check back soon!{% endif %}</p>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Open Library Books -->
+      <div id="panel-openlibrary" class="hidden">
+
+        <!-- OL Search -->
+        <div class="flex gap-2 mb-6">
+          <input id="ol-search-field" type="text" placeholder="Search Open Library by title or author…"
+                 class="flex-1 px-4 py-2 rounded-xl bg-white border border-stone-300 text-stone-900 placeholder-stone-400 focus:outline-none focus:border-amber-700 text-sm transition-colors" />
+          <button id="ol-search-btn"
+                  class="px-5 py-2 rounded-xl bg-amber-800 text-white text-sm font-medium hover:bg-amber-700 transition-colors">
+            Search
+          </button>
+          <button id="ol-clear-btn"
+                  class="hidden px-5 py-2 rounded-xl border border-stone-300 text-stone-500 text-sm hover:border-stone-400 hover:text-stone-800 transition-colors">
+            Clear
+          </button>
+        </div>
+
+        <div id="ol-loading" class="text-center py-16 text-stone-400">
+          <svg class="w-8 h-8 mx-auto mb-3 animate-spin text-amber-800" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+          </svg>
+          <p class="text-sm">Fetching books…</p>
+        </div>
+        <div id="ol-grid" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 items-stretch"></div>
+        <div id="ol-error" class="hidden text-center py-16 text-stone-300">
+          <p class="text-sm">No results found.</p>
+        </div>
+
+        <!-- OL Pagination (search mode only) -->
+        <div id="ol-pagination" class="hidden flex items-center justify-center gap-3 mt-10">
+          <button id="ol-prev-btn"
+                  class="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-stone-300 text-stone-600 text-sm font-medium hover:border-amber-700 hover:text-amber-800 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            Previous
+          </button>
+          <span id="ol-page-info" class="text-sm text-stone-500"></span>
+          <button id="ol-next-btn"
+                  class="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-stone-300 text-stone-600 text-sm font-medium hover:border-amber-700 hover:text-amber-800 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+            Next
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ───────────── CONTACT ───────────── -->
+  <section id="contact" class="py-24 bg-amber-50">
+    <div class="max-w-2xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <span class="inline-block mb-3 px-3 py-1 rounded-full bg-amber-800/10 text-amber-800 text-xs font-semibold uppercase tracking-widest">
+          Contact Us
+        </span>
+        <h2 class="text-4xl font-bold mb-4">We'd love to hear from you</h2>
+        <p class="text-stone-500">Have a question, suggestion, or just want to say hi? Drop us a message.</p>
+      </div>
+
+      {% if success %}<span id="contact-success" hidden></span>{% endif %}
+
+      {% if error_subject or error_email or error_message %}
+        <div class="mb-6 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm space-y-1">
+          {% if error_subject %}<p>{{ error_subject }}</p>{% endif %}
+          {% if error_email %}<p>{{ error_email }}</p>{% endif %}
+          {% if error_message %}<p>{{ error_message }}</p>{% endif %}
+        </div>
+      {% endif %}
+
+      <form action="{% url 'contact' %}" method="POST" class="space-y-5">
+        {% csrf_token %}
+
+        <div>
+          <label class="block text-sm font-medium text-stone-700 mb-1">Your Email</label>
+          <input type="email" name="email" value="{{ form_email }}"
+                 placeholder="you@example.com"
+                 class="w-full px-4 py-3 rounded-xl bg-stone-100 border {% if error_email %}border-red-300{% else %}border-stone-300{% endif %} text-stone-900 placeholder-stone-400 focus:outline-none focus:border-amber-700 transition-colors" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-stone-700 mb-1">Subject</label>
+          <input type="text" name="subject" value="{{ form_subject }}" placeholder="What's this about?"
+                 class="w-full px-4 py-3 rounded-xl bg-stone-100 border {% if error_subject %}border-red-300{% else %}border-stone-300{% endif %} text-stone-900 placeholder-stone-400 focus:outline-none focus:border-amber-700 transition-colors" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-stone-700 mb-1">Message</label>
+          <textarea name="message" rows="5" placeholder="Tell us what's on your mind…"
+                    class="w-full px-4 py-3 rounded-xl bg-stone-100 border {% if error_message %}border-red-300{% else %}border-stone-300{% endif %} text-stone-900 placeholder-stone-400 focus:outline-none focus:border-amber-700 transition-colors resize-none">{{ form_message }}</textarea>
+        </div>
+
+        <button type="submit"
+                class="w-full py-3 rounded-xl bg-amber-800 text-white font-semibold hover:bg-amber-700 transition-colors">
+          Send Message
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── Book Reviews Modal ───────────────────────────── -->
+  <div id="reviews-backdrop"
+       class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4"
+       onclick="closeReviewsModal(event)">
+    <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col shadow-2xl" onclick="event.stopPropagation()">
+
+      <!-- Modal header -->
+      <div class="flex items-start gap-4 p-6 border-b border-stone-100 flex-shrink-0">
+        <img id="modal-cover" src="" alt="" class="hidden w-20 h-28 object-cover rounded-xl shadow flex-shrink-0" />
+        <div id="modal-no-cover"
+             class="w-20 h-28 bg-stone-100 rounded-xl flex items-center justify-center flex-shrink-0">
+          <svg class="w-8 h-8 text-stone-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h2 id="modal-title" class="text-xl font-bold text-stone-900 mb-1"></h2>
+          <p id="modal-author" class="text-stone-500 text-sm mb-2"></p>
+          <div class="flex items-center gap-3 flex-wrap">
+            <span id="modal-category" class="text-xs px-2 py-0.5 rounded-full bg-amber-800/10 text-amber-800 font-medium"></span>
+            <span id="modal-year" class="text-xs text-stone-400"></span>
+          </div>
+          <!-- Average rating -->
+          <div id="modal-avg-wrap" class="hidden mt-3 flex items-center gap-2">
+            <div id="modal-stars" class="flex gap-0.5 text-amber-500 text-lg"></div>
+            <span id="modal-avg-text" class="text-sm font-semibold text-stone-700"></span>
+            <span id="modal-total-text" class="text-xs text-stone-400"></span>
+          </div>
+        </div>
+        <button onclick="closeReviewsModal()"
+                class="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full hover:bg-stone-100 text-stone-400 hover:text-stone-700 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Reviews list -->
+      <div id="modal-body" class="overflow-y-auto flex-1 p-6 space-y-4">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="py-8 border-t border-stone-200 text-center text-stone-400 text-sm">
+    &copy; 2026 BookHub. All rights reserved.
+  </footer>
+
+  <script>
+    // ── Auth-gated book actions ────────────────────────────
+    function requireLogin() {
+      Swal.fire({
+        icon: 'info',
+        title: 'Login Required',
+        text: 'You need to be signed in to use this feature.',
+        confirmButtonText: 'Sign In',
+        confirmButtonColor: '#92400e',
+        showCancelButton: true,
+        cancelButtonText: 'Maybe later',
+        background: '#fdf8f0',
+        color: '#1c1410',
+      }).then(r => { if (r.isConfirmed) window.location.href = '/login/'; });
+    }
+
+    function getCsrf() {
+      const cookie = document.cookie.split('; ').find(c => c.startsWith('csrftoken='));
+      return cookie ? cookie.split('=')[1] : '';
+    }
+
+    window._selectedRating = 0;
+
+    function setStar(n) {
+      window._selectedRating = n;
+      document.querySelectorAll('.swal-star').forEach(btn => {
+        const v = +btn.dataset.v;
+        btn.classList.toggle('text-amber-500', v <= n);
+        btn.classList.toggle('text-stone-300', v > n);
+      });
+      const labels = ['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent'];
+      document.getElementById('star-hint').textContent = labels[n];
+    }
+
+    function openRateModal(bookId, bookTitle) {
+      window._selectedRating = 0;
+      Swal.fire({
+        title: 'Rate this book',
+        html: `
+          <p class="text-stone-500 text-sm mb-4">${bookTitle}</p>
+          <div class="flex justify-center gap-1 text-4xl mb-1">
+            ${[1,2,3,4,5].map(i =>
+              `<button type="button" data-v="${i}" class="swal-star text-stone-300 hover:text-amber-500 transition-colors leading-none" onclick="setStar(${i})">★</button>`
+            ).join('')}
+          </div>
+          <p id="star-hint" class="text-xs text-stone-400 mb-4">Click a star to rate</p>
+          <textarea id="swal-comment" class="swal2-textarea" placeholder="Write your review… (min 10 characters)" rows="3" style="font-size:0.875rem"></textarea>
+        `,
+        confirmButtonText: 'Submit Review',
+        confirmButtonColor: '#92400e',
+        showCancelButton: true,
+        background: '#fdf8f0',
+        color: '#1c1410',
+        preConfirm: () => {
+          const rating  = window._selectedRating;
+          const comment = document.getElementById('swal-comment').value.trim();
+          if (!rating)          { Swal.showValidationMessage('Please select a star rating'); return false; }
+          if (comment.length < 10) { Swal.showValidationMessage('Comment must be at least 10 characters'); return false; }
+          return { rating, comment };
+        }
+      }).then(async result => {
+        if (!result.isConfirmed) return;
+        const { rating, comment } = result.value;
+        try {
+          const res  = await fetch(`/books/${bookId}/rate/`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-CSRFToken': getCsrf() },
+            body: `rating=${rating}&comment=${encodeURIComponent(comment)}`,
+          });
+          const data = await res.json();
+          if (data.ok) {
+            Swal.fire({ icon: 'success', title: 'Review Submitted!', text: 'Thank you for your feedback.', confirmButtonColor: '#92400e', background: '#fdf8f0', color: '#1c1410' });
+          } else {
+            Swal.fire({ icon: 'error', title: 'Error', text: 'Something went wrong. Please try again.', confirmButtonColor: '#92400e' });
+          }
+        } catch {
+          Swal.fire({ icon: 'error', title: 'Error', text: 'Could not connect. Please try again.', confirmButtonColor: '#92400e' });
+        }
+      });
+    }
+
+    // Event delegation — avoids inline onclick with template tags
+    document.addEventListener('click', e => {
+      const rateBtn = e.target.closest('.rate-btn');
+      if (rateBtn) { openRateModal(rateBtn.dataset.bookId, rateBtn.dataset.bookTitle); return; }
+
+      const gateBtn = e.target.closest('.guest-gate');
+      if (gateBtn) { requireLogin(); return; }
+
+      const detailBtn = e.target.closest('.book-detail-btn');
+      if (detailBtn) { openReviewsModal(detailBtn.dataset.bookId); return; }
+    });
+    // ── End book actions ───────────────────────────────────
+
+    // ── Reviews modal ──────────────────────────────────────
+    function starsHtml(rating) {
+      return [1,2,3,4,5].map(i =>
+        `<span class="${i <= rating ? 'text-amber-500' : 'text-stone-200'}">★</span>`
+      ).join('');
+    }
+
+    async function openReviewsModal(bookId) {
+      const backdrop = document.getElementById('reviews-backdrop');
+      backdrop.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      // Reset
+      document.getElementById('modal-body').innerHTML =
+        '<div class="text-center text-stone-400 py-8"><p class="text-sm">Loading…</p></div>';
+      document.getElementById('modal-cover').classList.add('hidden');
+      document.getElementById('modal-no-cover').classList.remove('hidden');
+      document.getElementById('modal-avg-wrap').classList.add('hidden');
+
+      try {
+        const res  = await fetch(`/books/${bookId}/reviews/`);
+        const data = await res.json();
+        const b    = data.book;
+
+        // Header
+        document.getElementById('modal-title').textContent    = b.title;
+        document.getElementById('modal-author').textContent   = b.author;
+        document.getElementById('modal-category').textContent = b.category;
+        document.getElementById('modal-year').textContent     = b.year || '';
+
+        if (b.cover_url) {
+          const img = document.getElementById('modal-cover');
+          img.src = b.cover_url;
+          img.classList.remove('hidden');
+          document.getElementById('modal-no-cover').classList.add('hidden');
+        }
+
+        if (data.total > 0) {
+          document.getElementById('modal-stars').innerHTML    = starsHtml(Math.round(data.avg_rating));
+          document.getElementById('modal-avg-text').textContent  = `${data.avg_rating} / 5`;
+          document.getElementById('modal-total-text').textContent = `(${data.total} review${data.total > 1 ? 's' : ''})`;
+          document.getElementById('modal-avg-wrap').classList.remove('hidden');
+        }
+
+        // Reviews list
+        const body = document.getElementById('modal-body');
+        if (!data.reviews.length) {
+          body.innerHTML = `
+            <div class="text-center py-10 text-stone-300">
+              <p class="text-sm">No reviews yet. Be the first to rate this book!</p>
+            </div>`;
+        } else {
+          body.innerHTML = data.reviews.map(r => `
+            <div class="bg-stone-50 rounded-xl p-4 border border-stone-100">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <div class="w-7 h-7 rounded-full bg-amber-800/10 flex items-center justify-center text-amber-800 font-semibold text-xs flex-shrink-0">
+                    ${escHtml(r.user.charAt(0))}
+                  </div>
+                  <span class="text-sm font-medium text-stone-800">${escHtml(r.user)}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="flex gap-0.5 text-sm">${starsHtml(r.rating)}</div>
+                  <span class="text-xs text-stone-400">${escHtml(r.date)}</span>
+                </div>
+              </div>
+              <p class="text-stone-600 text-sm leading-relaxed">${escHtml(r.comment)}</p>
+            </div>
+          `).join('');
+        }
+      } catch {
+        document.getElementById('modal-body').innerHTML =
+          '<div class="text-center py-8 text-red-400"><p class="text-sm">Could not load reviews.</p></div>';
+      }
+    }
+
+    function closeReviewsModal(event) {
+      if (event && event.target !== document.getElementById('reviews-backdrop')) return;
+      document.getElementById('reviews-backdrop').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.getElementById('reviews-backdrop').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    });
+    // ── End reviews modal ──────────────────────────────────
+
+    // ── Tab logic ──────────────────────────────────────────
+    let olLoaded  = false;
+    let olQuery   = '';
+    let olOffset  = 0;
+    let olTotal   = 0;
+    const OL_LIMIT = 8;
+
+    function showTab(tab) {
+      const isOurs = tab === 'ours';
+      document.getElementById('panel-ours').classList.toggle('hidden', !isOurs);
+      document.getElementById('panel-openlibrary').classList.toggle('hidden', isOurs);
+      document.getElementById('tab-ours').className =
+        'tab-btn px-6 py-2 rounded-lg text-sm font-medium transition-all ' +
+        (isOurs ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-500 hover:text-stone-800');
+      document.getElementById('tab-openlibrary').className =
+        'tab-btn px-6 py-2 rounded-lg text-sm font-medium transition-all ' +
+        (!isOurs ? 'bg-white text-stone-900 shadow-sm' : 'text-stone-500 hover:text-stone-800');
+      if (!isOurs && !olLoaded) loadOpenLibrary();
+    }
+
+    function olBookCard(book) {
+      const nocover = `<div class="w-full h-full flex flex-col items-center justify-center text-stone-300 gap-2">
+        <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg><span class="text-xs">No Cover</span></div>`;
+      return `
+        <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden hover:shadow-md hover:-translate-y-0.5 transition-all group flex flex-col">
+          <div class="aspect-[2/3] bg-stone-100 overflow-hidden flex-shrink-0">
+            ${book.cover_url
+              ? `<img src="${book.cover_url}" alt="${escHtml(book.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />`
+              : nocover}
+          </div>
+          <div class="p-4 flex flex-col flex-1">
+            <h3 class="font-semibold text-stone-900 text-sm leading-tight mb-1 line-clamp-2">${escHtml(book.title)}</h3>
+            <p class="text-stone-400 text-xs mb-2">${escHtml(book.author || 'Unknown author')}</p>
+            <div class="flex items-center justify-between gap-1 mb-3">
+              ${book.subject ? `<span class="text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-500 font-medium truncate max-w-[70%]">${escHtml(book.subject)}</span>` : '<span></span>'}
+              ${book.year ? `<span class="text-xs text-stone-400 flex-shrink-0">${book.year}</span>` : ''}
+            </div>
+            <div class="mt-auto">
+              ${book.ia
+                ? `<a href="https://archive.org/download/${encodeURIComponent(book.ia)}/${encodeURIComponent(book.ia)}.pdf"
+                      target="_blank" rel="noopener noreferrer"
+                      class="flex items-center justify-center gap-1.5 w-full py-2 rounded-lg bg-amber-800 text-white text-xs font-semibold hover:bg-amber-700 transition-colors">
+                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                       <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17v3a1 1 0 001 1h16a1 1 0 001-1v-3"/>
+                     </svg>Download PDF</a>`
+                : `<span class="flex items-center justify-center w-full py-2 rounded-lg bg-stone-100 text-stone-400 text-xs font-medium cursor-not-allowed">PDF Unavailable</span>`
+              }
+            </div>
+          </div>
+        </div>`;
+    }
+
+    async function loadOpenLibrary() {
+      olLoaded = true;
+      const grid   = document.getElementById('ol-grid');
+      const errBox = document.getElementById('ol-error');
+      const pager  = document.getElementById('ol-pagination');
+      grid.classList.add('hidden');
+      errBox.classList.add('hidden');
+      pager.classList.add('hidden');
+      document.getElementById('ol-loading').classList.remove('hidden');
+
+      try {
+        let docs, total;
+        if (olQuery) {
+          const res  = await fetch(
+            `https://openlibrary.org/search.json?q=${encodeURIComponent(olQuery)}&limit=${OL_LIMIT}&offset=${olOffset}&fields=title,author_name,first_publish_year,key,cover_i,ia,subject`
+          );
+          const data = await res.json();
+          docs  = data.docs  || [];
+          total = data.numFound || 0;
+        } else {
+          const res  = await fetch(`https://openlibrary.org/trending/now.json?limit=${OL_LIMIT}`);
+          const data = await res.json();
+          docs  = data.works || [];
+          total = 0;
+        }
+
+        document.getElementById('ol-loading').classList.add('hidden');
+
+        if (!docs.length) {
+          errBox.textContent = olQuery ? 'No results found for your search.' : 'Could not load books. Please try again later.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const results = docs.map(d => ({
+          title:     d.title || '',
+          author:    (d.author_name || [''])[0],
+          year:      d.first_publish_year || '',
+          cover_url: d.cover_i ? `https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg` : '',
+          subject:   (d.subject || [''])[0] || '',
+          ia:        (d.ia || [])[0] || '',
+        }));
+
+        grid.innerHTML = results.map(olBookCard).join('');
+        grid.classList.remove('hidden');
+
+        // Pagination only in search mode
+        if (olQuery && total > OL_LIMIT) {
+          olTotal = total;
+          const curPage  = Math.floor(olOffset / OL_LIMIT) + 1;
+          const totPages = Math.ceil(total / OL_LIMIT);
+          document.getElementById('ol-page-info').textContent = `Page ${curPage} of ${totPages}`;
+          document.getElementById('ol-prev-btn').disabled = olOffset === 0;
+          document.getElementById('ol-next-btn').disabled = olOffset + OL_LIMIT >= total;
+          pager.classList.remove('hidden');
+        }
+      } catch {
+        document.getElementById('ol-loading').classList.add('hidden');
+        errBox.textContent = 'Could not load books. Please try again later.';
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    // OL search controls
+    document.getElementById('ol-search-btn').addEventListener('click', () => {
+      olQuery  = document.getElementById('ol-search-field').value.trim();
+      olOffset = 0;
+      document.getElementById('ol-clear-btn').classList.toggle('hidden', !olQuery);
+      loadOpenLibrary();
+    });
+    document.getElementById('ol-search-field').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('ol-search-btn').click();
+    });
+    document.getElementById('ol-clear-btn').addEventListener('click', () => {
+      document.getElementById('ol-search-field').value = '';
+      olQuery  = '';
+      olOffset = 0;
+      document.getElementById('ol-clear-btn').classList.add('hidden');
+      loadOpenLibrary();
+    });
+    document.getElementById('ol-prev-btn').addEventListener('click', () => {
+      if (olOffset > 0) { olOffset -= OL_LIMIT; loadOpenLibrary(); }
+    });
+    document.getElementById('ol-next-btn').addEventListener('click', () => {
+      if (olOffset + OL_LIMIT < olTotal) { olOffset += OL_LIMIT; loadOpenLibrary(); }
+    });
+
+    // Set initial tab from server and auto-scroll if search params present
+    showTab('{{ active_tab }}');
+    if (new URLSearchParams(window.location.search).toString()) {
+      setTimeout(() => document.getElementById('books').scrollIntoView({ behavior: 'smooth' }), 120);
+    }
+
+    function escHtml(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    // ── End tab logic ──────────────────────────────────────
+
+    if (document.getElementById('contact-success')) {
+      Swal.fire({
+        icon: 'success',
+        title: 'Message Sent!',
+        text: "Thanks for reaching out — we'll get back to you soon.",
+        confirmButtonText: 'Great!',
+        confirmButtonColor: '#92400e',
+        background: '#fdf8f0',
+        color: '#1c1410',
+        iconColor: '#15803d',
+      });
+    }
+  </script>
+</body>
+</html>

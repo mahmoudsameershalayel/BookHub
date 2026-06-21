@@ -31,10 +31,16 @@ class UserManager(models.Manager):
 
 # Create your models here.
 class User(models.Model):
-    first_name = models.CharField(max_length=255, blank=False)
-    last_name = models.CharField(max_length=255, blank=False)
-    email = models.EmailField(unique=True)
-    password = models.CharField(max_length=255)
+    ROLE_CHOICES = [
+        ('user', 'User'),
+        ('admin', 'Admin'),
+    ]
+
+    first_name = models.CharField(max_length=45, blank=False)
+    last_name = models.CharField(max_length=45, blank=False)
+    email = models.CharField(max_length=45, unique=True)
+    password = models.CharField(max_length=45)
+    role = models.CharField(max_length=10, choices=ROLE_CHOICES, default='user')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     objects = UserManager()

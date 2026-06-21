@@ -1,5 +1,4 @@
 from django.db import models
-from accounts_app.models import User
 
 
 class AuthorManager(models.Manager):
@@ -22,6 +21,7 @@ class BookManager(models.Manager):
 
         title = postData.get('title', '').strip()
         description = postData.get('description', '').strip()
+        published_year = postData.get('published_year', '').strip()
 
         if len(title) < 2:
             errors['title'] = "Title should be at least 2 characters"
@@ -31,12 +31,14 @@ class BookManager(models.Manager):
             errors['author'] = "Please select an author"
         if not postData.get('category'):
             errors['category'] = "Please select a category"
+        if published_year and not published_year.isdigit():
+            errors['published_year'] = "Published year must be a number"
         return errors
 
 
 # Create your models here.
 class Author(models.Model):
-    name = models.CharField(max_length=255, blank=False)
+    name = models.CharField(max_length=150, blank=False)
     bio = models.TextField(blank=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -44,7 +46,7 @@ class Author(models.Model):
 
 
 class Category(models.Model):
-    name = models.CharField(max_length=255, blank=False)
+    name = models.CharField(max_length=100, blank=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -52,11 +54,11 @@ class Category(models.Model):
 class Book(models.Model):
     title = models.CharField(max_length=255, blank=False)
     description = models.TextField(blank=False)
-    cover_image = models.CharField(max_length=255, blank=True)
-    published_date = models.DateField(null=True, blank=True)
+    published_year = models.IntegerField(null=True, blank=True)
+    cover_image = models.ImageField(upload_to='book_covers/', blank=True, null=True)
+    pdf_file = models.FileField(upload_to='book_pdfs/', blank=True, null=True)
     author = models.ForeignKey(Author, related_name='books', on_delete=models.CASCADE)
     category = models.ForeignKey(Category, related_name='books', on_delete=models.CASCADE)
-    created_by = models.ForeignKey(User, related_name='added_books', on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     objects = BookManager()
